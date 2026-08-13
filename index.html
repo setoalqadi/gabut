@@ -1,230 +1,544 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Do you love me?</title>
+  <title>Happy Birthday, My Love! ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #fed7d7 50%, #fbb6ce 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #e53e3e;
+      --primary-soft: #feb2b2;
+      --text-dark: #2d3748;
+      --text-muted: #718096;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Courier New', Courier, monospace;
     }
 
     body {
-      background-color: #000;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
       min-height: 100vh;
-      overflow: hidden;
-    }
-
-    /* Kotak Dialog Awal */
-    .modal {
-      border: 3px solid #fff;
-      padding: 30px 40px;
-      background: #000;
-      text-align: center;
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px 80px;
+      overflow-x: hidden;
       position: relative;
     }
 
-    .modal-bar {
-      position: absolute;
-      top: -25px;
-      left: -3px;
-      right: -3px;
-      height: 22px;
-      border: 3px solid #fff;
-      background: #000;
+    /* Floating Hearts Background Animation */
+    .heart-bg {
+      position: fixed;
+      top: -10%;
+      color: rgba(229, 62, 62, 0.2);
+      font-size: 1.5rem;
+      user-select: none;
+      pointer-events: none;
+      animation: fall 8s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      padding-left: 5px;
-      gap: 4px;
+      gap: 35px;
+      z-index: 1;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border: 1px solid #fff;
-      display: inline-block;
+    /* Header Section */
+    .header-section {
+      text-align: center;
+      margin-top: 10px;
     }
 
-    .question {
-      font-size: 22px;
-      font-weight: bold;
-      margin: 20px 0 30px 0;
+    .header-section .sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: -5px;
+    }
+
+    .header-section h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.8rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .header-section p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
       letter-spacing: 1px;
     }
 
-    .buttons {
+    /* Heart Tree Section */
+    .tree-container {
+      position: relative;
+      width: 100%;
+      height: 250px;
       display: flex;
       justify-content: center;
+      align-items: flex-end;
+      background: radial-gradient(circle, rgba(254, 178, 178, 0.4) 0%, rgba(255,255,255,0) 70%);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Photos Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 20px;
+      width: 100%;
     }
 
-    .btn {
-      background: #000;
-      color: #fff;
-      border: 2px solid #fff;
-      padding: 8px 25px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
+    .photo-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(229, 62, 62, 0.1);
+      backdrop-filter: blur(5px);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .btn:hover, .btn:active {
+    .photo-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 280px;
+      border-radius: 12px;
+      overflow: hidden;
       background: #fff;
-      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border: 2px dashed var(--primary-soft);
     }
 
-    /* Layar Utama Tampilan Cinta */
-    .love-screen {
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: none;
+    }
+
+    .upload-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .upload-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .photo-caption {
+      padding: 12px 5px 4px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    /* Romantic Letter Section */
+    .letter-card {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(229, 62, 62, 0.12);
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(254, 178, 178, 0.6);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: '💌';
+      font-size: 2rem;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 0 10px;
+      border-radius: 50%;
+    }
+
+    .letter-content {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+      margin-bottom: 25px;
+      white-space: pre-line;
+    }
+
+    .letter-sender {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Wishlist Section */
+    .wishlist-container {
+      width: 100%;
+    }
+
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .wish-card {
+      background: var(--card-bg);
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+      border-top: 4px solid var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    .wish-card:hover {
+      transform: scale(1.02);
+    }
+
+    .wish-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .wish-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .wish-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Candle & Birthday Cake Section */
+    .cake-section {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), 
+                  url('https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=1000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      padding: 50px 25px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cake-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #ffd1dc;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(255, 209, 220, 0.5);
+    }
+
+    .cake-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: #f7fafc;
+      font-weight: 300;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .candle-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); filter: drop-shadow(0 0 5px #ffb703); }
+      to { transform: scale(1.1); filter: drop-shadow(0 0 15px #ffb703); }
+    }
+
+    /* Action Button */
+    .btn-action {
+      background: linear-gradient(135deg, #e53e3e 0%, #dd6b20 100%);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(229, 62, 62, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(229, 62, 62, 0.45);
+    }
+
+    /* Modal Pop-up */
+    .modal-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      background: #000;
-      overflow: hidden;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
       justify-content: center;
       align-items: center;
-    }
-
-    /* Container Teks Background Rapat & Teratur */
-    .bg-scroll-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      z-index: 1;
-      opacity: 0.35;
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
     }
 
-    .bg-track {
-      display: flex;
-      flex-direction: column;
-      animation: scrollDown 22s linear infinite; /* Kecepatan bergerak sangat lembut */
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .bg-row {
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: bold;
-      color: #ff007f;
-      line-height: 16px; /* Jarak antar baris dibuat rapat */
-      letter-spacing: 1px; /* Jarak huruf dibuat rapi */
+    .modal-box {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
     }
 
-    /* Animasi Meluncur Mulus Tanpa Putus */
-    @keyframes scrollDown {
-      0% {
-        transform: translateY(-50%);
-      }
-      100% {
-        transform: translateY(0%);
-      }
+    .modal-box h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: var(--primary);
+      margin-bottom: 10px;
     }
 
-    /* Container Teks dan Hati Neon */
-    .heart-container {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .modal-box p {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
     }
 
-    .love-text {
-      font-size: 45px;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 30px #ff007f;
-      margin-bottom: 20px;
-      letter-spacing: 3px;
-    }
-
-    /* Hati Berdetak Realistis */
-    .heart {
-      font-size: 100px;
-      color: #ff3399;
-      text-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f, 0 0 60px #ff007f;
-      animation: heartbeat 1.2s infinite ease-in-out;
-      transform-origin: center;
-    }
-
-    @keyframes heartbeat {
-      0% { transform: scale(1); }
-      14% { transform: scale(1.25); }
-      28% { transform: scale(1); }
-      42% { transform: scale(1.35); }
-      70% { transform: scale(1); }
-      100% { transform: scale(1); }
+    .btn-close {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- Modal / Window Awal -->
-  <div class="modal" id="modal">
-    <div class="modal-bar">
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
+  <!-- Background Animated Hearts -->
+  <script>
+    for (let i = 0; i < 15; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart-bg';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header-section">
+      <div class="sub">make a wish...</div>
+      <h1>Happy Birthday</h1>
+      <p>FOR SOMEONE WORTH CELEBRATING</p>
     </div>
-    <div class="question">Do you love me?</div>
-    <div class="buttons">
-      <button class="btn" onclick="showLove()">Yes</button>
-      <button class="btn" onclick="showLove()">No</button>
+
+    <!-- Animated Tree Section -->
+    <div class="tree-container">
+      <svg width="220" height="220" viewBox="0 0 200 200">
+        <path d="M100 190 Q95 140 85 110 Q75 80 50 60 M100 190 Q105 140 115 110 Q125 80 150 60 M100 190 L100 100" 
+              stroke="#7b341e" stroke-width="5" fill="none" stroke-linecap="round" />
+        <g id="hearts">
+          <path d="M100 30 C100 20 85 20 85 32 C85 45 100 55 100 55 C100 55 115 45 115 32 C115 20 100 20 100 30 Z" fill="#e53e3e" />
+          <path d="M80 45 C80 37 68 37 68 46 C68 56 80 64 80 64 C80 64 92 56 92 46 C92 37 80 37 80 45 Z" fill="#feb2b2" />
+          <path d="M120 45 C120 37 108 37 108 46 C108 56 120 64 120 64 C120 64 132 56 132 46 C132 37 120 37 120 45 Z" fill="#fbb6ce" />
+          <path d="M50 60 C50 52 38 52 38 61 C38 71 50 79 50 79 C50 79 62 71 62 61 C62 52 50 52 50 60 Z" fill="#e53e3e" />
+          <path d="M150 60 C150 52 138 52 138 61 C138 71 150 79 150 79 C150 79 162 71 162 61 C162 52 150 52 150 60 Z" fill="#feb2b2" />
+          <path d="M65 80 C65 73 55 73 55 80 C55 88 65 94 65 94 C65 94 75 88 75 80 C75 73 65 73 65 80 Z" fill="#fbb6ce" />
+          <path d="M135 80 C135 73 125 73 125 80 C135 88 135 94 135 94 C135 94 145 88 145 80 C145 73 135 73 135 80 Z" fill="#e53e3e" />
+        </g>
+      </svg>
     </div>
+
+    <!-- Photos Section -->
+    <div style="width: 100%;">
+      <h2 class="section-title">Beautiful Memories With You</h2>
+      <div class="gallery-grid">
+        
+        <div class="photo-card">
+          <div class="img-wrapper">
+            <img id="img1" alt="Foto Boneka">
+            <label class="upload-btn" for="input1">📷 Pilih Foto 1</label>
+            <input type="file" id="input1" accept="image/*" style="display:none" onchange="previewImage(this, 'img1')">
+          </div>
+          <div class="photo-caption">Nganterin kamu pilih boneka gemes 🧸</div>
+        </div>
+
+        <div class="photo-card">
+          <div class="img-wrapper">
+            <img id="img2" alt="Foto Gelato">
+            <label class="upload-btn" for="input2">📷 Pilih Foto 2</label>
+            <input type="file" id="input2" accept="image/*" style="display:none" onchange="previewImage(this, 'img2')">
+          </div>
+          <div class="photo-caption">Momen manis makan gelato bareng 🍦</div>
+        </div>
+
+        <div class="photo-card">
+          <div class="img-wrapper">
+            <img id="img3" alt="Foto Makan Bareng">
+            <label class="upload-btn" for="input3">📷 Pilih Foto 3</label>
+            <input type="file" id="input3" accept="image/*" style="display:none" onchange="previewImage(this, 'img3')">
+          </div>
+          <div class="photo-caption">Warm dinner & your cute smile 🍜</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Surat Ucapan Ulang Tahun Utama -->
+    <div class="letter-card">
+      <div class="letter-content">Happy birthday to the most special person in my life. ❤️ I’m so grateful that I get to know you, love you, and share so many beautiful moments with you. I hope this new chapter brings you endless happiness, beautiful memories, and everything you’ve been wishing for. No matter what happens, I’ll always be cheering for you and wishing the best for you. Happy birthday, my love. You deserve all the happiness in the world. ❤️</div>
+      <div class="letter-sender">~ from the person who loves you most</div>
+    </div>
+
+    <!-- Wishlist Section -->
+    <div class="wishlist-container">
+      <h2 class="section-title">My Wishlist For Our Future</h2>
+      <div class="wishlist-grid">
+        <div class="wish-card">
+          <div class="wish-icon">🧸</div>
+          <div class="wish-title">More Doll Dates</div>
+          <div class="wish-desc">Nambahin koleksi boneka kamu sampai kamar penuh tempat bersandar yang lucu.</div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-icon">🍦</div>
+          <div class="wish-title">Culinary Hunts</div>
+          <div class="wish-desc">Jalan-jalan nyobain tempat gelato baru dan kulineran enak setiap akhir pekan.</div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-icon">✈️</div>
+          <div class="wish-title">Unforgettable Trips</div>
+          <div class="wish-desc">Liburan bareng ke tempat-tempat indah dan bikin lebih banyak foto manis berdua.</div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-icon">💖</div>
+          <div class="wish-title">Endless Happiness</div>
+          <div class="wish-desc">Selalu ada buat jagain senyum kamu dan jadi supporter nomor satu kamu selamanya.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAGIAN BARU: Background Romantis Kue & Lilin + Kata Penutup -->
+    <div class="cake-section">
+      <div class="candle-icon">🎂🕯️✨</div>
+      <h2 class="cake-title">Make A Wish, My Love</h2>
+      <p class="cake-text">
+        "Di balik pijar lilin hangat dan manisnya kue ini, ada doa tulus yang selalu kupanjatkan untukmu. Terima kasih sudah hadir dan mewarnai duniaku dengan keindahanmu. Semoga di usia yang baru ini, setiap langkahmu dipenuhi keberkahan, tawa yang tak pernah pudar, dan cinta yang selalu menghangatkan hatimu. Selamat ulang tahun, cintaku... Selamanya bersamamu. ❤️"
+      </p>
+    </div>
+
+    <!-- Tombol Klaim Hadiah -->
+    <button class="btn-action" onclick="openModal()">🎁 Claim Birthday Wishes</button>
+
   </div>
 
-  <!-- Tampilan Animasi -->
-  <div class="love-screen" id="loveScreen">
-    <div class="bg-scroll-container">
-      <div class="bg-track" id="bgTrack"></div>
-    </div>
-    
-    <div class="heart-container">
-      <div class="love-text">LOVE YOU</div>
-      <div class="heart">♥</div>
+  <!-- Pop-up Modal -->
+  <div class="modal-overlay" id="giftModal">
+    <div class="modal-box">
+      <h3>Wishlist Activated! 💕</h3>
+      <p>Semua janji manis, voucher jalan-jalan, dan kebahagiaan siap kita wujudkan bersama! Thank you for being born, my love.</p>
+      <button class="btn-close" onclick="closeModal()">Tutup ❤️</button>
     </div>
   </div>
 
   <script>
-    function showLove() {
-      document.getElementById('modal').style.display = 'none';
-      document.getElementById('loveScreen').style.display = 'flex';
-      generateBackgroundText();
+    function previewImage(input, imgId) {
+      const img = document.getElementById(imgId);
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          img.src = e.target.result;
+          img.style.display = 'block';
+        }
+        reader.readAsDataURL(input.files[0]);
+      }
     }
 
-    function generateBackgroundText() {
-      const track = document.getElementById('bgTrack');
-      
-      // Pola kata dibuat rapi dan rapat
-      let singleRowText = "";
-      for (let i = 0; i < 20; i++) {
-        singleRowText += "YOU LOVE YOU ";
-      }
+    function openModal() {
+      document.getElementById('giftModal').classList.add('active');
+    }
 
-      // Barisan teks dibuat dengan jumlah baris yang padat/rapat
-      let fullContent = "";
-      for (let j = 0; j < 120; j++) {
-        fullContent += `<div class="bg-row">${singleRowText}</div>`;
-      }
-
-      track.innerHTML = fullContent;
+    function closeModal() {
+      document.getElementById('giftModal').classList.remove('active');
     }
   </script>
+
 </body>
 </html>
-            
+  
+
+    .      
